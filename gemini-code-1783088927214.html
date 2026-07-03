@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms Lê Hằng English - IELTS Reading Practice Test</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #FF85A2;
+            --secondary-pink: #FFB3C6;
+            --dark-purple: #8854C0;
+            --mint-green: #00C9A7;
+            --yellow-sunny: #FDCB6E;
+            --correct-green: #00D26A;
+            --wrong-red: #FF4757;
+            --text-dark: #2D3436;
+            --bg-light: #FFF5F7;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            background-image: linear-gradient(45deg, #FFF0F5 25%, transparent 25%), 
+                              linear-gradient(-45deg, #FFF0F5 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #FFF0F5 75%), 
+                              linear-gradient(-45deg, transparent 75%, #FFF0F5 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0;
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Top Header Control Strip */
+        header {
+            background: linear-gradient(135deg, var(--primary-pink), var(--dark-purple));
+            color: white;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .header-title h1 {
+            font-size: 18px;
+            font-weight: 700;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+
+        .header-title p {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .timer-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        #timer-display {
+            font-size: 22px;
+            font-weight: 700;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        .btn-timer {
+            background: var(--yellow-sunny);
+            border: none;
+            color: var(--text-dark);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #D6A232;
+            transition: all 0.1s;
+        }
+
+        .btn-timer:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 200px;
+            background: rgba(255, 255, 255, 0.3);
+            height: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--mint-green), #55E6C1);
+            transition: width 0.3s ease;
+        }
+
+        /* Workspace Grid Split Screen Layout */
+        .workspace {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .panel {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+            height: 100%;
+        }
+
+        /* Left Column Pane: Reading Sheet */
+        .panel-left {
+            border-right: 4px dashed var(--secondary-pink);
+            background-color: white;
+            padding-right: 30px;
+        }
+
+        /* Black text selection pastel pink highlights color */
+        .panel-left ::selection {
+            background-color: #FFD1DC;
+            color: #000;
+        }
+
+        .passage-title {
+            color: var(--dark-purple);
+            font-size: 24px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .passage-subtitle {
+            font-size: 15px;
+            color: #7F8C8D;
+            margin-bottom: 20px;
+            border-bottom: 4px solid var(--secondary-pink);
+            padding-bottom: 12px;
+            font-style: italic;
+        }
+
+        .paragraph-block {
+            margin-bottom: 24px;
+            line-height: 1.8;
+            font-size: 16px;
+            text-align: justify;
+            position: relative;
+            padding: 10px;
+            border-radius: 12px;
+            transition: background-color 0.4s ease;
+        }
+
+        .paragraph-block.highlighted-location {
+            background-color: #FFF2B2 !important;
+            border-left: 6px solid var(--yellow-sunny);
+            animation: pulse-highlight 1.5s infinite alternate;
+        }
+
+        @keyframes pulse-highlight {
+            0% { background-color: #FFF2B2; }
+            100% { background-color: #FFE66D; }
+        }
+
+        .btn-translate {
+            background: #F1F2F6;
+            border: 2px solid #CED6E0;
+            color: #57606F;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            cursor: pointer;
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+        }
+
+        .btn-translate:hover {
+            background: var(--secondary-pink);
+            color: white;
+            border-color: var(--primary-pink);
+        }
+
+        .translation-content {
+            display: none;
+            background-color: #FFF0F3;
+            border-left: 4px solid var(--primary-pink);
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #4B4B4B;
+            line-height: 1.7;
+        }
+
+        /* Right Column Pane: Exercises Area */
+        .panel-right {
+            background-color: #FFF9FA;
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, var(--dark-purple), var(--primary-pink));
+            color: white;
+            padding: 10px 16px;
+            border-radius: 15px;
+            font-size: 16px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 0 rgba(0,0,0,0.1);
+        }
+
+        .question-card {
+            background: white;
+            border: 3px solid #FFE3E8;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 6px 0 #FFE3E8;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .question-text {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 14px;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Form Dropdown Menus roll select style */
+        .roll-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-color: white;
+            border: 3px solid #CED6E0;
+            border-radius: 15px;
+            padding: 6px 32px 6px 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            cursor: pointer;
+            outline: none;
+            box-shadow: 0 4px 0 #CED6E0;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238854C0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 14px;
+            min-width: 145px;
+            margin-left: 10px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .roll-select:focus {
+            border-color: var(--dark-purple);
+        }
+
+        /* Rectangular Text Blank box style */
+        .input-blank {
+            border: 3px solid #CED6E0;
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-size: 15px;
+            font-weight: 700;
+            width: 160px;
+            outline: none;
+            transition: border-color 0.2s;
+            text-align: center;
+            margin: 2px 5px;
+            background-color: #FFF;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .input-blank:focus {
+            border-color: var(--primary-pink);
+            background-color: #FFFDFE;
+        }
+
+        /* Check verification action button components */
+        .btn-action {
+            background: white;
+            border: 3px solid var(--dark-purple);
+            color: var(--dark-purple);
+            padding: 5px 14px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--dark-purple);
+            margin-top: 5px;
+            margin-left: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.1s;
+            vertical-align: middle;
+        }
+
+        .btn-action:active {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        /* Explanations container format blocks */
+        .explanation-box {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            background-color: #F8F9FA;
+            border: 2px dashed #DCDDE1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .exp-segment { margin-bottom: 8px; }
+        .exp-title { font-weight: 700; color: #2F3542; }
+        .exp-correct { color: var(--correct-green); font-weight: 700; }
+        .exp-quote { font-style: italic; color: #57606F; background: #FFF; padding: 8px; border-left: 3px solid var(--yellow-sunny); margin: 6px 0; border-radius: 0 6px 6px 0; }
+
+        .btn-locate {
+            background: var(--yellow-sunny);
+            border: none;
+            padding: 4px 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 700;
+            box-shadow: 0 2px 0 #D6A232;
+        }
+
+        /* Core card visual adjustments animations shake rows */
+        .card-correct {
+            border-color: var(--correct-green) !important;
+            box-shadow: 0 6px 0 var(--correct-green) !important;
+            background-color: #E8FBEF !important;
+        }
+
+        .card-wrong {
+            border-color: var(--wrong-red) !important;
+            box-shadow: 0 6px 0 var(--wrong-red) !important;
+            background-color: #FFEAEB !important;
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        /* Interactive HTML Table Styles for Questions 5-9 */
+        .exercise-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #FFE3E8;
+        }
+
+        .exercise-table th {
+            background-color: var(--dark-purple);
+            color: white;
+            padding: 10px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .exercise-table td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #FFE3E8;
+            vertical-align: top;
+            line-height: 1.5;
+        }
+
+        .exercise-table tr:nth-child(even) {
+            background-color: #FFF9FA;
+        }
+
+        /* Glossary Section formatting items */
+        .glossary-section {
+            margin-top: 40px;
+            background: white;
+            border: 3px solid var(--secondary-pink);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .glossary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .glossary-table th {
+            background-color: var(--primary-pink);
+            color: white;
+            text-align: left;
+            padding: 10px;
+            font-weight: 700;
+        }
+
+        .glossary-table td {
+            padding: 10px;
+            border-bottom: 1px solid #FFE3E8;
+        }
+
+        .glossary-table tr:nth-child(even) {
+            background-color: #FFF5F7;
+        }
+
+        /* Sticky bottom anchor submission drawer strip bar */
+        .footer-submit {
+            background: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: flex-end;
+            border-top: 4px solid var(--secondary-pink);
+        }
+
+        .btn-submit-all {
+            background: linear-gradient(135deg, var(--correct-green), #2ED573);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 6px 0 #218C4E;
+            transition: all 0.1s;
+        }
+
+        .btn-submit-all:active {
+            transform: translateY(6px);
+            box-shadow: none;
+        }
+
+        /* Final Result dashboard overlay summary popups */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-card {
+            background: white;
+            border: 6px solid var(--primary-pink);
+            border-radius: 30px;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            animation: popUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popUp {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-score {
+            font-size: 60px;
+            font-weight: 700;
+            color: var(--dark-purple);
+            margin: 20px 0;
+        }
+
+        .modal-comment {
+            font-size: 16px;
+            font-weight: 700;
+            color: #57606F;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .btn-close-modal {
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #D65A7F;
+        }
+
+        /* Summary Completion Box Style spacing */
+        .summary-block {
+            line-height: 2;
+            font-size: 15px;
+            text-align: justify;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation Section Control Toolbar -->
+    <header>
+        <div class="header-title">
+            <p>Giáo viên tạo: Ms Lê Hằng English</p>
+            <h1>IELTS READING MOCK TEST - HEALTH IN THE WILD</h1>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px;">
+                <span style="font-size: 11px; font-weight: 700; color: white;">TIẾN ĐỘ BÀI THI:</span>
+                <div class="progress-container">
+                    <div class="progress-bar" id="completion-progress"></div>
+                </div>
+            </div>
+
+            <div class="timer-container">
+                <span id="timer-display">25:00</span>
+                <button class="btn-timer" id="btn-timer-toggle" onclick="toggleTimer()">BẮT ĐẦU</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Frame Division Layout (Split-Screen) -->
+    <div class="workspace">
+        
+        <!-- Left Column Pane: Reading Sheet -->
+        <div class="panel panel-left" id="reading-passage-panel">
+            <h2 class="passage-title">HEALTH IN THE WILD</h2>
+            <div class="passage-subtitle">Many animals seem able to treat their illnesses themselves. Humans may have a thing or two to learn from them.</div>
+            
+            <div class="paragraph-block" id="p1">
+                <strong>[Đoạn 1]</strong> For the past decade, Dr Cindy Engel, a lecturer in Environmental Sciences at Britain’s Open University, has been collating examples of self-medicating behaviour in wild animals. In a recent talk, she explained that the idea that animals can treat themselves has been generally regarded with some skepticism by other animal behaviourists. But a growing number of them now think that wild animals can and do deal with their own medical needs.
+                <br><button class="btn-translate" onclick="toggleTranslation('1')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-1">
+                    Trong thập kỷ qua, Tiến sĩ Cindy Engel, giảng viên Khoa học Môi trường tại Đại học Mở của Anh, đã thu thập các ví dụ về hành vi tự chữa bệnh ở động vật hoang dã. Trong một bài nói chuyện gần đây, bà giải thích rằng ý tưởng động vật có thể tự chữa bệnh thường bị các nhà hành vi động vật khác nhìn nhận với sự hoài nghi. Nhưng một số lượng ngày càng tăng trong số họ hiện nghĩ rằng động vật hoang dã có thể và thực sự tự giải quyết nhu cầu y tế của riêng mình.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p2">
+                <strong>[Đoạn 2]</strong> Dr William Karesh of the Wildlife Conservation Society in New York, for example, has studied the health of a wide range of wild animals, including anaconda snakes, macaws, penguins, impala and buffalo. The animals were mostly in good physical condition, which is not surprising since the weak quickly die in the wild. But blood tests showed that many had encountered unpleasant viral and bacterial diseases in the past - including diseases that are often fatal in captive animals, even when treated by vets. Moreover, if healthy wild animals are brought into captivity, their health often deteriorates unless great care is taken over their living conditions. Such observations suggest that wild animals can do something to keep themselves healthy that captive animals cannot.
+                <br><button class="btn-translate" onclick="toggleTranslation('2')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-2">
+                    Ví dụ, Tiến sĩ William Karesh thuộc Hiệp hội Bảo tồn Động vật Hoang dã ở New York, đã nghiên cứu sức khỏe của nhiều loại động vật hoang dã, bao gồm rắn anaconda, vẹt đuôi dài, chim cánh cụt, linh dương impala và trâu rừng. Các con vật hầu hết đều ở trong tình trạng thể chất tốt, điều này không ngạc nhiên vì những con yếu ớt sẽ nhanh chóng chết trong tự nhiên. Nhưng các xét nghiệm máu cho thấy nhiều con đã từng gặp phải các bệnh nguy hiểm do virus và vi khuẩn trong quá khứ - bao gồm cả những căn bệnh thường gây tử vong ở động vật bị nuôi nhốt, ngay cả khi được bác sĩ thú y điều trị. Hơn nữa, nếu động vật hoang dã khỏe mạnh được đưa vào nuôi nhốt, sức khỏe của chúng thường suy giảm nghiêm trọng trừ khi các điều kiện sống của chúng được chăm sóc hết sức cẩn thận. Những quan sát như vậy gợi ý rằng động vật hoang dã có thể làm điều gì đó để giữ cho bản thân khỏe mạnh mà động vật nuôi nhốt không thể làm được.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p3">
+                <strong>[Đoạn 3]</strong> One example of self-medicaction was discovered in 1987. Dr Michael Huffman and Mohamedi Seifu, working in the Mahale Mountains National Park in Tanzania, noticed that local chimpanzees suffering from intestinal worms would dose themselves with the pith (the white substance between the skin and the flesh) of a plant called Veronia. This plant produces poisonous chemicals called terpenes. Its pith contains a strong enough concentration to kill gut parasites, but not so strong as to kill chimps (nor people for that matter; locals use the pith for the same purpose).
+                <br><button class="btn-translate" onclick="toggleTranslation('3')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-3">
+                    Một ví dụ về việc tự chữa bệnh được phát hiện vào năm 1987. Tiến sĩ Michael Huffman và Mohamedi Seifu, làm việc tại Vườn quốc gia Núi Mahale ở Tanzania, nhận thấy rằng những con tinh tinh địa phương bị giun đường ruột sẽ tự uống thuốc bằng phần lõi xốp (pith - chất màu trắng giữa vỏ và thịt) của một loại cây gọi là Veronia. Loài cây này tạo ra các chất hóa học độc hại gọi là terpenes. Lõi xốp của nó chứa một nồng độ đủ mạnh để giết chết ký sinh trùng đường ruột, nhưng không quá mạnh đến mức làm chết tinh tinh (hoặc con người cũng vậy; người dân địa phương sử dụng phần lõi này cho cùng mục đích).
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p4">
+                <strong>[Đoạn 4]</strong> Since the Veronia-eating chimps were discovered, more evidence has emerged suggesting that animals often eat things for medical rather than nutritional reasons. Many species, for example, consume dirt - a behaviour known as geophagy. Historically, the preferred explanation was that soil supplies minerals such as salt. But geophagy occurs in areas where the earth is not a useful source of minerals, and also in places where minerals can be more easily obtained from certain plants that are known to be rich in them. Clearly, the animals must be getting something else out of eating the earth.
+                <br><button class="btn-translate" onclick="toggleTranslation('4')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-4">
+                    Kể từ khi những con tinh tinh ăn cây Veronia được phát hiện, ngày càng có nhiều bằng chứng cho thấy động vật thường ăn những thứ vì lý do y tế hơn là lý do dinh dưỡng. Nhiều loài, chẳng hạn, ăn đất - một hành vi được gọi là geophagy (tục ăn đất). Về mặt lịch sử, lời giải thích được ưu tiên là đất cung cấp các khoáng chất như muối. Nhưng hiện tượng ăn đất xảy ra ở cả những vùng mà đất không phải là nguồn khoáng chất hữu ích, và cũng ở những nơi khoáng chất có thể dễ dàng kiếm được từ một số loài thực vật được biết là rất giàu khoáng chất đó. Rõ ràng, các động vật phải nhận được thứ gì đó khác từ việc ăn đất.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p5">
+                <strong>[Đoạn 5]</strong> The current belief is that soil - and particularly the clay in it - helps to detoxify the defensive poisons that some plants produce in an attempt to prevent themselves from being eaten. Evidence for the detoxifying nature of clay came in 1999 from an experiment carried out on macaws by Dr James Gilardi and his colleagues at the University of California, Davis. Macaws eat seeds containing alkaloids, a group of chemicals that has some notoriously toxic members, such as strychnine. In the wild, the birds are frequently seen perched on eroding riverbanks eating clay. Dr Gilardi fed one group of macaws a mixture of harmless alkaloid and clay, and a second group just the alkaloid. Several hours later, the macaws that had eaten the clay had 60% less alkaloid in their bloodstreams than those that had not, suggesting that the current hypothesis is correct.
+                <br><button class="btn-translate" onclick="toggleTranslation('5')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-5">
+                    Quan điểm hiện tại cho rằng đất - và đặc biệt là lớp đất sét trong đó - giúp giải độc các chất độc phòng vệ mà một số loài thực vật tiết ra nhằm ngăn bản thân bị ăn thịt. Bằng chứng về bản chất giải độc của đất sét đến vào năm 1999 từ một thí nghiệm được thực hiện trên vẹt đuôi dài bởi Tiến sĩ James Gilardi và các đồng nghiệp tại Đại học California, Davis. Vẹt đuôi dài ăn các loại hạt chứa alkaloids, một nhóm hóa chất có một số thành phần cực độc khét tiếng, chẳng hạn như strychnine. Trong tự nhiên, loài chim này thường được nhìn thấy đậu trên các bờ sông bị xói mòn để ăn đất sét. Tiến sĩ Gilardi đã cho một nhóm vẹt đuôi dài ăn hỗn hợp alkaloid vô hại và đất sét, và nhóm thứ hai chỉ ăn alkaloid. Vài giờ sau, những con vẹt đuôi dài đã ăn đất sét có lượng alkaloid trong máu ít hơn 60% so với những con không ăn, điều này gợi ý rằng giả thuyết hiện tại là chính xác.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p6">
+                <strong>[Đoạn 6]</strong> A third instance of animals’ self-medication is the use of mechanical scours to get rid of gut parasites. In 1972, Dr Richard Wrangham, a researcher at the Gombe Stream Reserve in Tanzania, noticed that chimpanzees were eating the leaves of a tree called Aspilia. The chimps chose the leaves carefully by testing them in their mouths. Having chosen a leaf, a chimp would fold it into a fan and swallow it. Some of the chimps were noticed wrinkling their noses as they swallowed these leaves, suggesting the experience was unpleasant. Later, undigested leaves were found on the forest floor.
+                <br><button class="btn-translate" onclick="toggleTranslation('6')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-6">
+                    Trường hợp tự chữa bệnh thứ ba của động vật là việc sử dụng các công cụ mài mòn cơ học để tống khứ ký sinh trùng đường ruột. Vào năm 1972, Tiến sĩ Richard Wrangham, một nhà nghiên cứu tại Khu bảo tồn Gombe Stream ở Tanzania, nhận thấy rằng tinh tinh đang ăn lá của một loại cây gọi là Aspilia. Những con tinh tinh chọn lá một cách cẩn thận bằng cách thử chúng trong miệng. Sau khi chọn được một chiếc lá, tinh tinh sẽ gấp nó lại thành hình chiếc quạt và nuốt chửng. Một số con tinh tinh được nhận thấy nhăn mũi khi nuốt những chiếc lá này, gợi ý rằng trải nghiệm này không hề dễ chịu. Sau đó, những chiếc lá chưa được tiêu hóa được tìm thấy trên nền rừng.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p7">
+                <strong>[Đoạn 7]</strong> Dr Wrangham rightly guessed that the leaves had a medicinal purpose - this was, indeed, one of the earliest interpretations of a behaviour pattern known as self- medication. However, he guessed wrong about what the mechanism was. His (and everybody else’s) assumption was that Aspilia released a drug, and this sparked more than two decades of photochemical research to try to find out what chemical the chimps were after. But by the 1990s, chimps across Africa had been seen swallowing the leaves of 19 different Aspilia species that seemed to have few suitable chemicals in common. The drug hypothesis was looking more and more dubious.
+                <br><button class="btn-translate" onclick="toggleTranslation('7')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-7">
+                    Tiến sĩ Wrangham đã đoán đúng rằng những chiếc lá có mục đích chữa bệnh - đây thực sự là một trong những cách lý giải sớm nhất về một mô hình hành vi được gọi là tự chữa bệnh. Tuy nhiên, ông đã đoán sai về cơ chế hoạt động của nó. Giả định của ông (và của mọi người khác) là cây Aspilia đã giải phóng ra một loại thuốc (drug), và điều này đã khơi mào cho hơn hai thập kỷ nghiên cứu quang hóa để cố gắng tìm ra loại hóa chất mà lũ tinh tinh đang tìm kiếm. Nhưng đến những năm 1990, tinh tinh trên khắp châu Phi được nhìn thấy nuốt lá của 19 loài Aspilia khác nhau vốn dĩ dường như có rất ít hóa chất phù hợp chung. Giả thuyết về thuốc ngày càng trông có vẻ mơ hồ, đáng nghi ngờ.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p8">
+                <strong>[Đoạn 8]</strong> It was Dr Huffman who got to the root of problem. He did so by watching what came out of the chimps, rather than concentrating on what went in. He found that the egested leaves were full of intestinal worms. The factor common to all 19 species of leaves swallowed by the chimps was that they were covered with microscopic hooks. These caught the worms and dragged them from their lodgings.
+                <br><button class="btn-translate" onclick="toggleTranslation('8')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-8">
+                    Chính Tiến sĩ Huffman là người đã tìm ra gốc rễ của vấn đề. Ông làm điều đó bằng cách quan sát những gì đi ra khỏi cơ thể con tinh tinh, thay vì tập trung vào những gì đi vào. Ông phát hiện ra rằng những chiếc lá bị thải ra chứa đầy giun đường ruột. Điểm chung của cả 19 loài lá được tinh tinh nuốt vào là chúng được bao phủ bởi những chiếc móc siêu nhỏ (microscopic hooks). Những chiếc móc này đã móc chặt lấy lũ giun và kéo chúng ra khỏi nơi trú ngụ.
+                </div>
+            </div>
+
+            <div class="paragraph-block" id="p9">
+                <strong>[Đoạn 9]</strong> Dr Engel is now particularly excited about how knowledge of the way that animals look after themselves could be used to improve the health of livestock. People might also be able to learn a thing or two - and may, indeed, already have done so. Geophagy, for example, is a common behaviour in many parts of the world. The medical stalls in African markets frequently sell tablets made of different sorts of clays, appropriate to different medical conditions. Africans brought to the Americas as slaves continued this tradition, which gave their owners one more excuse to affect to despise them. Yet, as Dr Engel points out, Rwandan mountain gorillas eat a type of clay rather similar to kaolinite — the main ingredient of many patent medicines sold over the counter in the West for digestive complaints. Dirt can sometimes be good for you, and to be “as sick as a parrot” may, after all, be a state to be desired.
+                <br><button class="btn-translate" onclick="toggleTranslation('9')">Mở dịch đoạn này 🌟</button>
+                <div class="translation-content" id="trans-9">
+                    Tiến sĩ Engel hiện đang đặc biệt hào hứng với việc làm thế nào kiến thức về cách động vật tự chăm sóc bản thân có thể được sử dụng để cải thiện sức khỏe của gia súc. Con người cũng có thể học hỏi được một vài điều - và thực tế, có thể đã làm như vậy rồi. Ví dụ, tục ăn đất (geophagy) là một hành vi phổ biến ở nhiều nơi trên thế giới. Các quầy y tế ở chợ châu Phi thường xuyên bán các viên nén (tablets) làm từ các loại đất sét khác nhau, phù hợp với các tình trạng bệnh lý khác nhau. Những người châu Phi bị đưa đến châu Mỹ làm nô lệ đã tiếp tục truyền thống này, điều này tạo cho chủ nhân của họ thêm một lý do để tỏ vẻ khinh thường họ. Tuy nhiên, như Tiến sĩ Engel chỉ ra, khỉ đột núi Rwanda ăn một loại đất sét khá giống với kaolinite — thành phần chính của nhiều loại thuốc độc quyền được bán không cần kê đơn ở phương Tây cho các chứng bệnh về tiêu hóa. Đất cát đôi khi có thể tốt cho bạn, và cụm từ "ốm như một con vẹt" hóa ra lại là một trạng thái đáng mong ước.
+                </div>
+            </div>
+
+            <!-- Academic Glossary Sheet -->
+            <div class="glossary-section">
+                <h3 style="color: var(--dark-purple);">📚 BẢNG TỪ VỰNG HỌC THUẬT TOÀN DIỆN (GLOSSARY)</h3>
+                <p style="font-size: 13px; color: #7F8C8D; margin-top: 4px;">Tổng hợp chính xác 50 từ vựng cốt lõi học thuật xuất hiện trực tiếp hoặc bẫy đồng nghĩa trong đề thi.</p>
+                <table class="glossary-table">
+                    <thead>
+                        <tr>
+                            <th>Từ vựng</th>
+                            <th>Từ loại</th>
+                            <th>Nghĩa tiếng Việt & Từ đồng nghĩa tương ứng</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Decade</td><td>n</td><td>Thập kỷ (10 năm) (= ten years)</td></tr>
+                        <tr><td>Collate / Collating</td><td>v</td><td>Thu thập, đối chiếu dữ liệu (= gathering evidence)</td></tr>
+                        <tr><td>Self-medicating</td><td>adj/n</td><td>Tự chữa bệnh, tự dùng thuốc độc lập</td></tr>
+                        <tr><td>Skepticism</td><td>n</td><td>Sự nghi ngờ, hoài nghi khoa học (= skepticism)</td></tr>
+                        <tr><td>Behaviourist / Behaviourists</td><td>n</td><td>Nhà nghiên cứu hành vi học học thuật</td></tr>
+                        <tr><td>Physical condition</td><td>n</td><td>Tình trạng thể chất, cơ thể sức khỏe</td></tr>
+                        <tr><td>Captive / Captivity</td><td>adj/n</td><td>Bị giam cầm, bị nuôi nhốt (= taken into captivity)</td></tr>
+                        <tr><td>Deteriorate / Deteriorates</td><td>v</td><td>Suy giảm sức khỏe, tệ đi (= experience a decline)</td></tr>
+                        <tr><td>Observation / Observations</td><td>n</td><td>Sự quan sát, ghi nhận thực tế thực địa</td></tr>
+                        <tr><td>Intestinal</td><td>adj</td><td>Thuộc về đường ruột, hệ tiêu hóa cơ thể</td></tr>
+                        <tr><td>Parasite / Parasites</td><td>n</td><td>Ký sinh trùng phá hoại hệ tiêu hóa</td></tr>
+                        <tr><td>Concentration</td><td>n</td><td>Nồng độ, hàm lượng tích tụ hóa chất</td></tr>
+                        <tr><td>Evidence</td><td>n</td><td>Bằng chứng, chứng cứ mang tính thuyết phục</td></tr>
+                        <tr><td>Nutritional</td><td>adj</td><td>Thuộc về dinh dưỡng, giá trị nạp năng lượng</td></tr>
+                        <tr><td>Consume / Consumption</td><td>v/n</td><td>Ăn uống, tiêu thụ, tiêu dùng (= consume)</td></tr>
+                        <tr><td>Geophagy</td><td>n</td><td>Tục ăn đất, hành vi tiêu thụ đất cát cát mịn</td></tr>
+                        <tr><td>Mineral / Minerals</td><td>n</td><td>Khoáng chất vi lượng tự nhiên tốt cho sức khỏe</td></tr>
+                        <tr><td>Obtain / Obtained</td><td>v</td><td>Đạt được, thu về, có được thông tin vật chất</td></tr>
+                        <tr><td>Detoxify</td><td>v</td><td>Giải độc, trung hòa độc tố hóa học (= detoxify)</td></tr>
+                        <tr><td>Experiment</td><td>n/v</td><td>Thí nghiệm khoa học chứng minh giả thuyết</td></tr>
+                        <tr><td>Colleague / Colleagues</td><td>n</td><td>Đồng nghiệp trong cùng cơ quan nghiên cứu</td></tr>
+                        <tr><td>Toxic</td><td>adj</td><td>Độc hại, chứa chất kịch độc nguy hiểm (= poison-bearing)</td></tr>
+                        <tr><td>Harmless</td><td>adj</td><td>Vô hại, lành tính, không gây tổn thương độc tính</td></tr>
+                        <tr><td>Bloodstream / Bloodstreams</td><td>n</td><td>Dòng máu, hệ tuần hoàn máu trong cơ thể</td></tr>
+                        <tr><td>Hypothesis</td><td>n</td><td>Giả thuyết khoa học chưa được kiểm chứng hoàn toàn</td></tr>
+                        <tr><td>Swallowed</td><td>v</td><td>Nuốt chửng, nuốt trôi vật chất thức ăn</td></tr>
+                        <tr><td>Wrinkling</td><td>v</td><td>Nhăn (mũi, mặt) thể hiện cảm giác không thích</td></tr>
+                        <tr><td>Unpleasant</td><td>adj</td><td>Khó chịu, không dễ chịu, vị tệ hại (= unpleasant taste)</td></tr>
+                        <tr><td>Undigested</td><td>adj</td><td>Không tiêu hóa được, nguyên vẹn cấu trúc vật lý</td></tr>
+                        <tr><td>Interpretation</td><td>n</td><td>Sự lý giải, phân tích góc nhìn nội dung lý do</td></tr>
+                        <tr><td>Mechanism</td><td>n</td><td>Cơ chế hoạt động, nguyên lý vận hành cấu trúc</td></tr>
+                        <tr><td>Assumption</td><td>n</td><td>Giả định, nhận định chủ quan chưa chứng minh</td></tr>
+                        <tr><td>Release / Released</td><td>v</td><td>Giải phóng chất, tiết ra chất sinh học hóa học</td></tr>
+                        <tr><td>Dubious</td><td>adj</td><td>Mơ hồ, đáng hoài nghi, không rõ ràng chắc chắn</td></tr>
+                        <tr><td>Egested</td><td>adj/v</td><td>Bị thải ra, bài tiết ra ngoài cơ thể</td></tr>
+                        <tr><td>Microscopic</td><td>adj</td><td>Siêu nhỏ, kính hiển vi mới có thể soi thấy</td></tr>
+                        <tr><td>Livestock</td><td>n</td><td>Gia súc chăn nuôi gia đình trang trại</td></tr>
+                        <tr><td>Tradition</td><td>n</td><td>Truyền thống, thói quen lâu đời truyền lại</td></tr>
+                        <tr><td>Despise</td><td>v</td><td>Khinh thường, xem nhẹ coi khinh đối phương</td></tr>
+                        <tr><td>Ingredient</td><td>n</td><td>Thành phần cấu tạo nên chất hoặc thang thuốc</td></tr>
+                        <tr><td>Complaint / Complaints</td><td>n</td><td>Chứng bệnh, phàn nàn, sự đau đớn khó chịu sức khỏe</td></tr>
+                        <tr><td>Encountered</td><td>v</td><td>Gặp phải, đối mặt với bệnh tật khó khăn</td></tr>
+                        <tr><td>Fatal</td><td>adj</td><td>Gây chết người, tử vong nghiêm trọng</td></tr>
+                        <tr><td>Alkaloid / Alkaloids</td><td>n</td><td>Hợp chất hữu cơ chứa nitơ có độc tính mạnh</td></tr>
+                        <tr><td>Pith</td><td>n</td><td>Lõi xốp bên trong thân cây, lớp cùi trắng</td></tr>
+                        <tr><td>Terpenes</td><td>n</td><td>Nhóm hợp chất hữu cơ độc tự nhiên của thực vật</td></tr>
+                        <tr><td>Hook / Hooks</td><td>n</td><td>Cái móc cấu trúc bám dính siêu nhỏ</td></tr>
+                        <tr><td>Clay</td><td>n</td><td>Đất sét (vật liệu tự nhiên có tính hút bám khử độc)</td></tr>
+                        <tr><td>Tablet / Tablets</td><td>n</td><td>Viên nén thuốc, viên thuốc đúc khuôn</td></tr>
+                        <tr><td>Skeptical</td><td>adj</td><td>Mang thái độ nghi ngờ, hoài nghi lớn</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+
+        <!-- Right Column Pane: Exercises Area -->
+        <div class="panel panel-right">
+            
+            <!-- SECTION 1: QUESTIONS 1-4 -->
+            <div class="section-title">📊 DẠNG 1: TRUE / FALSE / NOT GIVEN (Questions 1–4)</div>
+            <p style="font-size: 13px; color: #57606F; margin-bottom: 15px; font-weight: bold;">Chọn giá trị tương ứng trong thanh cuộn cho mỗi câu hỏi dưới đây:</p>
+
+            <!-- Card Q1 -->
+            <div class="question-card" id="card-q1">
+                <div class="question-text">1. Dr Engel has spent ten years gathering evidence for the notion that animals treat their own illnesses.</div>
+                <select id="q1" class="roll-select" onchange="checkDropdown('q1', 'TRUE', 'p1')">
+                    <option value="">-- Lựa chọn --</option>
+                    <option value="TRUE">TRUE</option>
+                    <option value="FALSE">FALSE</option>
+                    <option value="NOT GIVEN">NOT GIVEN</option>
+                </select>
+                
+                <div class="explanation-box" id="exp-q1">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">TRUE</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"For the past decade, Dr Cindy Engel... has been collating examples of self-medicating behaviour in wild animals."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Trong suốt thập kỷ qua (past decade = 10 năm), Tiến sĩ Engel đã thu thập các ví dụ (collating examples = gathering evidence) về hành vi tự chữa bệnh (self-medicating = treat own illnesses). Do đó câu hỏi hoàn toàn đúng.</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> past decade = ten years | collating examples = gathering evidence | self-medicating = treat their own illnesses <button class="btn-locate" onclick="locatePassage('p1')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Card Q2 -->
+            <div class="question-card" id="card-q2">
+                <div class="question-text">2. Animal behaviourists have always believed that animals know how to heal themselves.</div>
+                <select id="q2" class="roll-select" onchange="checkDropdown('q2', 'FALSE', 'p1')">
+                    <option value="">-- Lựa chọn --</option>
+                    <option value="TRUE">TRUE</option>
+                    <option value="FALSE">FALSE</option>
+                    <option value="NOT GIVEN">NOT GIVEN</option>
+                </select>
+                
+                <div class="explanation-box" id="exp-q2">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">FALSE</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"...the idea that animals can treat themselves has been generally regarded with some skepticism by other animal behaviourists."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Ý tưởng động vật tự chữa bệnh ban đầu thường bị nhìn nhận với sự hoài nghi (skepticism) bởi các nhà hành vi học khác, chứ không phải là họ "luôn luôn tin tưởng" (have always believed). Câu hỏi mâu thuẫn bài đọc.</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> skepticism &ne; always believed <button class="btn-locate" onclick="locatePassage('p1')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Card Q3 -->
+            <div class="question-card" id="card-q3">
+                <div class="question-text">3. Dr Karesh enlisted the help of a medical team during his research.</div>
+                <select id="q3" class="roll-select" onchange="checkDropdown('q3', 'NOT GIVEN', 'p2')">
+                    <option value="">-- Lựa chọn --</option>
+                    <option value="TRUE">TRUE</option>
+                    <option value="FALSE">FALSE</option>
+                    <option value="NOT GIVEN">NOT GIVEN</option>
+                </select>
+                
+                <div class="explanation-box" id="exp-q3">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">NOT GIVEN</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"Dr William Karesh of the Wildlife Conservation Society in New York, for example, has studied the health of a wide range of wild animals..."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Bài đọc nêu việc Tiến sĩ Karesh nghiên cứu sức khỏe động vật hoang dã qua xét nghiệm máu, hoàn toàn không đề cập hay nói tới việc ông có tuyển dụng hay nhờ vả sự giúp đỡ của một đội ngũ y tế (medical team) nào đi cùng hay không.</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> Không xuất hiện dữ kiện tương đương trong đoạn văn để đối chiếu. <button class="btn-locate" onclick="locatePassage('p2')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+            <!-- Card Q4 -->
+            <div class="question-card" id="card-q4">
+                <div class="question-text">4. Wild animals taken into captivity tend to experience a decline in health.</div>
+                <select id="q4" class="roll-select" onchange="checkDropdown('q4', 'TRUE', 'p2')">
+                    <option value="">-- Lựa chọn --</option>
+                    <option value="TRUE">TRUE</option>
+                    <option value="FALSE">FALSE</option>
+                    <option value="NOT GIVEN">NOT GIVEN</option>
+                </select>
+                
+                <div class="explanation-box" id="exp-q4">
+                    <div class="exp-segment"><span class="exp-title">1. ĐÁP ÁN:</span> <span class="exp-correct">TRUE</span></div>
+                    <div class="exp-segment"><span class="exp-title">2. ĐOẠN CHỨA ĐÁP ÁN:</span> 
+                        <div class="exp-quote">"Moreover, if healthy wild animals are brought into captivity, their health often deteriorates unless great care is taken..."</div>
+                    </div>
+                    <div class="exp-segment"><span class="exp-title">3. DỊCH NGHĨA ĐOẠN CHỨA ĐÁP ÁN:</span> Thật vậy, nếu động vật hoang dã bị đưa vào môi trường nuôi nhốt (brought into captivity), sức khỏe của chúng thường suy giảm, tệ đi rất nhiều (deteriates = experience a decline in health). Do đó câu hỏi hoàn toàn đúng.</div>
+                    <div class="exp-segment"><span class="exp-title">4. CỤM TỪ ĐỒNG NGHĨA:</span> brought into captivity = taken into captivity | deteriorates = experience a decline in health <button class="btn-locate" onclick="locatePassage('p2')">📍 Xem dẫn chứng</button></div>
+                </div>
+            </div>
+
+
+            <!-- SECTION 2: QUESTIONS 5-9 -->
+            <div class="section-title">📝 DẠNG 2: TABLE COMPLETION (Questions 5–9)</div>
+            <p style="font-size: 13px; color: #57606F; margin-bottom: 15px; font-weight: bold;">Điền MỘT TỪ DUY NHẤT lấy từ bài đọc vào ô trống rồi nhấn nút Check:</p>
+
+            <table class="exercise-table">
+                <thead>
+                    <tr>
+                        <th>Researchers / Date</th>
+                        <th>Subjects / Self-treatment</th>
+                        <th>Findings / Other observations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Row 1: Huffman -->
+                    <tr>
+                        <td><strong>Michael Huffman & Mohamedi Seifu (1987)</strong></td>
+                        <td>
+                            Chimps with worms<br><br>
+                            Eat 
+                            <div id="card-q5" style="display:inline-block;">
+                                <input type="text" id="q5" class="input-blank" placeholder="Câu 5...">
+                                <button class="btn-action" onclick="checkFillBlank('q5', 'pith', 'p3')">Check</button>
+                            </div>
+                            of Veronia plant
+                        </td>
+                        <td>
+                            Plant contains toxins known as 
+                            <div id="card-q6" style="display:inline-block;">
+                                <input type="text" id="q6" class="input-blank" placeholder="Câu 6...">
+                                <button class="btn-action" onclick="checkFillBlank('q6', 'terpenes', 'p3')">Check</button>
+                            </div>
+                            that kill parasites.<br><br>
+                            <em>Remedy also used by people</em>
+                            <div class="explanation-box" id="exp-q5">
+                                <span class="exp-correct">Q5: pith</span> | <span class="exp-quote">"...chimpanzees suffering from intestinal worms would dose themselves with the pith... of a plant called Veronia."</span> <button class="btn-locate" onclick="locatePassage('p3')">📍 Xem vị trí</button>
+                            </div>
+                            <div class="explanation-box" id="exp-q6">
+                                <span class="exp-correct">Q6: terpenes</span> | <span class="exp-quote">"This plant produces poisonous chemicals called terpenes."</span> <button class="btn-locate" onclick="locatePassage('p3')">📍 Xem vị trí</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 2: Gilardi -->
+                    <tr>
+                        <td><strong>James Gilardi (1999)</strong></td>
+                        <td>Macaws that consume poison-bearing seeds<br><br>Eat clay</td>
+                        <td>
+                            Clay leads to reduction in level of 
+                            <div id="card-q7" style="display:inline-block;">
+                                <input type="text" id="q7" class="input-blank" placeholder="Câu 7...">
+                                <button class="btn-action" onclick="checkFillBlank('q7', 'alkaloid', 'p5')">Check</button>
+                            </div>
+                            in blood
+                            <div class="explanation-box" id="exp-q7">
+                                <span class="exp-correct">Q7: alkaloid</span> (hoặc alkaloids) | <span class="exp-quote">"...the macaws that had eaten the clay had 60% less alkaloid in their bloodstreams..."</span> <button class="btn-locate" onclick="locatePassage('p5')">📍 Xem vị trí</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <!-- Row 3: Wrangham -->
+                    <tr>
+                        <td><strong>Richard Wrangham</strong></td>
+                        <td>Chimps with gut parasites<br><br>Eat Aspilia leaves</td>
+                        <td>
+                            Undigested leaves wrongly believed to contain a 
+                            <div id="card-q8" style="display:inline-block;">
+                                <input type="text" id="q8" class="input-blank" placeholder="Câu 8...">
+                                <button class="btn-action" onclick="checkFillBlank('q8', 'drug', 'p7')">Check</button>
+                            </div>
+                            <br><br>
+                            Chimps indicate leaves have an 
+                            <div id="card-q9" style="display:inline-block;">
+                                <input type="text" id="q9" class="input-blank" placeholder="Câu 9...">
+                                <button class="btn-action" onclick="checkFillBlank('q9', 'unpleasant', 'p6')">Check</button>
+                            </div>
+                            taste
+                            <div class="explanation-box" id="exp-q8">
+                                <span class="exp-correct">Q8: drug</span> | <span class="exp-quote">"His (and everybody else’s) assumption was that Aspilia released a drug..."</span> <button class="btn-locate" onclick="locatePassage('p7')">📍 Xem vị trí</button>
+                            </div>
+                            <div class="explanation-box" id="exp-q9">
+                                <span class="exp-correct">Q9: unpleasant</span> | <span class="exp-quote">"Some of the chimps were noticed wrinkling their noses as they swallowed these leaves, suggesting the experience was unpleasant."</span> <button class="btn-locate" onclick="locatePassage('p6')">📍 Xem vị trí</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            <!-- SECTION 3: QUESTIONS 10-13 -->
+            <div class="section-title">📰 DẠNG 3: SUMMARY COMPLETION (Questions 10–13)</div>
+            <p style="font-size: 13px; color: #57606F; margin-bottom: 15px; font-weight: bold;">Điền MỘT TỪ DUY NHẤT từ bài đọc vào các ô trống đoạn văn dưới đây:</p>
+            
+            <div class="question-card">
+                <div class="summary-block">
+                    <strong>Soil as medication</strong><br>
+                    The consumption of soil for medicinal reasons is called 
+                    <div id="card-q10" style="display:inline-block;">
+                        <input type="text" id="q10" class="input-blank" placeholder="Câu 10...">
+                        <button class="btn-action" onclick="checkFillBlank('q10', 'geophagy', 'p4')">Check</button>
+                    </div>
+                    . Initially, people believed that animals ate dirt to get 
+                    <div id="card-q11" style="display:inline-block;">
+                        <input type="text" id="q11" class="input-blank" placeholder="Câu 11...">
+                        <button class="btn-action" onclick="checkFillBlank('q11', 'salt', 'p4')">Check</button>
+                    </div>
+                    and other minerals. They then realised that the soil eaten in some areas did not contain a lot of minerals, and that in other areas plants were a better mineral source. Many people believe that the clay in soil can 
+                    <div id="card-q12" style="display:inline-block;">
+                        <input type="text" id="q12" class="input-blank" placeholder="Câu 12...">
+                        <button class="btn-action" onclick="checkFillBlank('q12', 'detoxify', 'p5')">Check</button>
+                    </div>
+                    poisons. Indeed, clay-based 
+                    <div id="card-q13" style="display:inline-block;">
+                        <input type="text" id="q13" class="input-blank" placeholder="Câu 13...">
+                        <button class="btn-action" onclick="checkFillBlank('q13', 'tablets', 'p9')">Check</button>
+                    </div>
+                    are sold in African markets to treat a range of illnesses.
+                </div>
+
+                <!-- Explanation Boxes for Summary -->
+                <div class="explanation-box" id="exp-q10">
+                    <div class="exp-segment"><span class="exp-title">Q10 ĐÁP ÁN:</span> <span class="exp-correct">geophagy</span></div>
+                    <div class="exp-quote">"Many species, for example, consume dirt - a behaviour known as geophagy."</div>
+                    <button class="btn-locate" onclick="locatePassage('p4')">📍 Xem dẫn chứng Q10</button>
+                </div>
+                <div class="explanation-box" id="exp-q11">
+                    <div class="exp-segment"><span class="exp-title">Q11 ĐÁP ÁN:</span> <span class="exp-correct">salt</span></div>
+                    <div class="exp-quote">"Historically, the preferred explanation was that soil supplies minerals such as salt."</div>
+                    <button class="btn-locate" onclick="locatePassage('p4')">📍 Xem dẫn chứng Q11</button>
+                </div>
+                <div class="explanation-box" id="exp-q12">
+                    <div class="exp-segment"><span class="exp-title">Q12 ĐÁP ÁN:</span> <span class="exp-correct">detoxify</span></div>
+                    <div class="exp-quote">"The current belief is that soil... helps to detoxify the defensive poisons that some plants produce..."</div>
+                    <button class="btn-locate" onclick="locatePassage('p5')">📍 Xem dẫn chứng Q12</button>
+                </div>
+                <div class="explanation-box" id="exp-q13">
+                    <div class="exp-segment"><span class="exp-title">Q13 ĐÁP ÁN:</span> <span class="exp-correct">tablets</span></div>
+                    <div class="exp-quote">"The medical stalls in African markets frequently sell tablets made of different sorts of clays..."</div>
+                    <button class="btn-locate" onclick="locatePassage('p9')">📍 Xem dẫn chứng Q13</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bottom Submission Drawer Bar Strip -->
+    <div class="footer-submit">
+        <button class="btn-submit-all" onclick="submitExam()">NỘP BÀI THI CHẤM ĐIỂM NGAY 🏆</button>
+    </div>
+
+    <!-- Score Dashboard Modal Overlay Popup -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-card">
+            <h2 style="color: var(--primary-pink); font-size: 26px;">🎉 BẢNG VÀNG THÀNH TÍCH 🎉</h2>
+            <div class="modal-score" id="score-text">0 / 14</div>
+            <div class="modal-comment" id="comment-text">Chúc mừng con đã hoàn thành bài thi đọc hiểu!</div>
+            <button class="btn-close-modal" onclick="closeModal()">ĐÓNG ĐỂ XEM CHI TIẾT LỖI</button>
+        </div>
+    </div>
+
+    <script>
+        // Web Audio API independent synthesizer engine
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'correct') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08); // E5
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.16); // G5
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+                osc.frequency.linearRampToValueAtTime(75, audioCtx.currentTime + 0.35);
+                gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            }
+        }
+
+        // Countdown Clock Timer setup
+        let timeLeft = 25 * 60; 
+        let timerId = null;
+        let timerRunning = false;
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById('timer-display').innerText = 
+                `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('btn-timer-toggle');
+            if (!timerRunning) {
+                timerRunning = true;
+                btn.innerText = "TẠM DỪNG";
+                btn.style.background = "#FF4757";
+                btn.style.boxShadow = "0 4px 0 #C23616";
+                timerId = setInterval(() => {
+                    if (timeLeft > 0) {
+                        timeLeft--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerId);
+                        alert("Đã hết giờ làm bài! Con hãy xem lại kết quả chấm điểm nhé.");
+                        btn.innerText = "BẮT ĐẦU";
+                        timerRunning = false;
+                    }
+                }, 1000);
+            } else {
+                timerRunning = false;
+                btn.innerText = "TIẾP TỤC";
+                btn.style.background = "var(--yellow-sunny)";
+                btn.style.boxShadow = "0 4px 0 #D6A232";
+                clearInterval(timerId);
+            }
+        }
+
+        // Inline text translation block toggler
+        function toggleTranslation(id) {
+            const target = document.getElementById('trans-' + id);
+            target.style.display = (target.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // Global metrics state tracking 13 questions total
+        const totalQuestions = 13;
+        const answersState = {};
+
+        function recalculateProgressBar() {
+            let keysCount = Object.keys(answersState).length;
+            let ratio = (keysCount / totalQuestions) * 100;
+            document.getElementById('completion-progress').style.width = ratio + '%';
+        }
+
+        // Validate Dropdown true/false choices
+        function checkDropdown(id, correctVal, paragraphId) {
+            const el = document.getElementById(id);
+            const card = document.getElementById('card-' + id);
+            const exp = document.getElementById('exp-' + id);
+            const val = el.value;
+
+            if (val === "") return;
+
+            if (val === correctVal) {
+                card.className = "question-card card-correct";
+                playSound('correct');
+                answersState[id] = true;
+            } else {
+                card.className = "question-card card-wrong";
+                setTimeout(() => card.className = "question-card", 400);
+                playSound('wrong');
+                el.value = correctVal; 
+                answersState[id] = false;
+            }
+            exp.style.display = "block";
+            recalculateProgressBar();
+        }
+
+        // Validate Fill-in the blank text inputs 
+        function checkFillBlank(id, correctVal, paragraphId) {
+            const el = document.getElementById(id);
+            const card = document.getElementById('card-' + id);
+            const exp = document.getElementById('exp-' + id);
+            const inputVal = el.value.trim().toLowerCase();
+
+            // Support singular/plural tolerance where necessary (alkaloid / alkaloids for Q7)
+            let isCorrect = false;
+            if (id === 'q7') {
+                isCorrect = (inputVal === 'alkaloid' || inputVal === 'alkaloids');
+            } else {
+                isCorrect = (inputVal === correctVal.toLowerCase());
+            }
+
+            if (isCorrect) {
+                card.className = "card-correct";
+                playSound('correct');
+                answersState[id] = true;
+            } else {
+                card.className = "card-wrong";
+                setTimeout(() => card.className = "", 400);
+                playSound('wrong');
+                el.value = correctVal; 
+                answersState[id] = false;
+            }
+            if(exp) exp.style.display = "block";
+            recalculateProgressBar();
+        }
+
+        // Automated view focusing scroll helper
+        function locatePassage(paragraphId) {
+            document.querySelectorAll('.paragraph-block').forEach(p => {
+                p.classList.remove('highlighted-location');
+            });
+
+            const block = document.getElementById(paragraphId);
+            if (block) {
+                block.classList.add('highlighted-location');
+                block.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        // Score board computations drawer
+        function submitExam() {
+            let score = 0;
+            const keys = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13'];
+            
+            keys.forEach(k => {
+                if (answersState[k] === true) score++;
+            });
+
+            document.getElementById('score-text').innerText = `${score} / 13`;
+            
+            let msg = "";
+            if (score === 13) {
+                msg = "👑 HOÀN HẢO TUYỆT ĐỈNH! Con đạt điểm tuyệt đối 13/13, Ms Hằng bái phục và vô cùng tự hào về con!";
+            } else if (score >= 10) {
+                msg = "🌟 XUẤT SẮC QUÁ CON ƠI! Điểm số Reading chạm ngưỡng siêu cao rồi. Xem lại kỹ bẫy từ 'skepticism' hay 'pith' để khắc sâu kiến thức nhé.";
+            } else if (score >= 6) {
+                msg = "👍 KHÁ TỐT NÈ! Con đã hiểu được cách định vị thông tin về thế giới động vật. Hãy học thêm từ vựng bảng Glossary nhé.";
+            } else {
+                msg = "💪 CỐ LÊN NHÉ CON! Chủ đề tự nhiên học thuật này chứa nhiều từ sinh học tương đối lạ. Con hãy mở bản dịch song ngữ lên để nạp thêm từ vựng nha.";
+            }
+
+            document.getElementById('comment-text').innerText = msg;
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
